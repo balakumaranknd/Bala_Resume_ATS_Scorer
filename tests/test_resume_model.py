@@ -1,5 +1,8 @@
 """Basic checks for the Resume Pydantic model."""
 
+import pytest
+from pydantic import ValidationError
+
 from app.models import (
     ContactInformation,
     ExperienceItem,
@@ -48,3 +51,14 @@ def test_create_resume() -> None:
     assert resume.contact_information.full_name == "Balakumaran K"
     assert resume.skills[0].skills == ["Python", "SQL"]
     assert resume.experience[0].job_title == "Data Scientist"
+
+# def test_resume_requires_contact_information() -> None:
+#     """Verify that contact information is mandatory."""
+
+#     with pytest.raises(ValidationError):
+#         Resume()
+
+#         def test_intentional_failure() -> None:
+#     """Demonstrate what a failed test looks like."""
+
+#     assert 2 + 2 == 5
